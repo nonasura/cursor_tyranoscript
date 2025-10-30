@@ -224,6 +224,26 @@ TyranoScriptは、プログラミングの知識がなくても、ビジュア�
 
 公式サイト: https://tyrano.jp/
 
+## テスト
+
+拡張機能のテストについては、以下のドキュメントを参照してください：
+
+- **[TESTING.md](TESTING.md)** - テストクイックスタート（5分で開始）
+- **[TEST_GUIDE.md](TEST_GUIDE.md)** - 詳細なテスト手順書
+- **[TEST_SUMMARY.md](TEST_SUMMARY.md)** - テスト実施サマリー
+
+### クイックテスト
+
+```powershell
+# Windows
+.\scripts\test_extension.ps1 -Test
+
+# macOS/Linux
+./scripts/test_extension.sh test
+```
+
+すべてのテストが合格すれば、拡張機能は正常に動作しています！
+
 ## ライセンス
 
 MIT License
