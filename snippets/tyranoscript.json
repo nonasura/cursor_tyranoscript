@@ -1,0 +1,469 @@
+{
+  "Label": {
+    "prefix": "label",
+    "body": ["*${1:label_name}", "$0"],
+    "description": "ラベルの定義"
+  },
+  "Jump": {
+    "prefix": "jump",
+    "body": ["[jump storage=\"${1:file.ks}\" target=\"${2:label}\"]"],
+    "description": "別のシナリオへジャンプ"
+  },
+  "Call": {
+    "prefix": "call",
+    "body": ["[call storage=\"${1:file.ks}\" target=\"${2:label}\"]"],
+    "description": "サブルーチン呼び出し"
+  },
+  "Character New": {
+    "prefix": "chara_new",
+    "body": [
+      "[chara_new name=\"${1:name}\" storage=\"${2:image.png}\" jname=\"${3:表示名}\"]"
+    ],
+    "description": "キャラクターの新規登録"
+  },
+  "Character Show": {
+    "prefix": "chara_show",
+    "body": ["[chara_show name=\"${1:name}\" ${2|left,center,right|}]"],
+    "description": "キャラクター表示"
+  },
+  "Character Hide": {
+    "prefix": "chara_hide",
+    "body": ["[chara_hide name=\"${1:name}\"]"],
+    "description": "キャラクター非表示"
+  },
+  "Background": {
+    "prefix": "bg",
+    "body": ["[bg storage=\"${1:background.jpg}\" time=\"${2:1000}\"]"],
+    "description": "背景の変更"
+  },
+  "Play BGM": {
+    "prefix": "playbgm",
+    "body": ["[playbgm storage=\"${1:music.mp3}\" loop=\"${2:true}\"]"],
+    "description": "BGMの再生"
+  },
+  "Stop BGM": {
+    "prefix": "stopbgm",
+    "body": ["[stopbgm]"],
+    "description": "BGMの停止"
+  },
+  "Play SE": {
+    "prefix": "playse",
+    "body": ["[playse storage=\"${1:sound.mp3}\" loop=\"${2:false}\"]"],
+    "description": "効果音の再生"
+  },
+  "If Statement": {
+    "prefix": "if",
+    "body": [
+      "[if exp=\"${1:condition}\"]",
+      "$2",
+      "[endif]"
+    ],
+    "description": "条件分岐"
+  },
+  "If-Else Statement": {
+    "prefix": "ifelse",
+    "body": [
+      "[if exp=\"${1:condition}\"]",
+      "$2",
+      "[else]",
+      "$3",
+      "[endif]"
+    ],
+    "description": "If-Else条件分岐"
+  },
+  "Link": {
+    "prefix": "link",
+    "body": [
+      "[link storage=\"${1:file.ks}\" target=\"${2:label}\"]${3:選択肢テキスト}[endlink]"
+    ],
+    "description": "選択肢リンク"
+  },
+  "Button": {
+    "prefix": "button",
+    "body": [
+      "[button name=\"${1:button_name}\" graphic=\"${2:button.png}\" storage=\"${3:file.ks}\" target=\"${4:label}\"]"
+    ],
+    "description": "ボタンの配置"
+  },
+  "Glink": {
+    "prefix": "glink",
+    "body": [
+      "[glink text=\"${1:選択肢}\" storage=\"${2:file.ks}\" target=\"${3:label}\" x=\"${4:300}\" y=\"${5:200}\"]"
+    ],
+    "description": "グラフィカル選択肢"
+  },
+  "Wait": {
+    "prefix": "wait",
+    "body": ["[wait time=\"${1:1000}\"]"],
+    "description": "ウェイト"
+  },
+  "Line Break": {
+    "prefix": "l",
+    "body": ["[l]"],
+    "description": "クリック待ち"
+  },
+  "Page Break": {
+    "prefix": "p",
+    "body": ["[p]"],
+    "description": "改ページ"
+  },
+  "Clear Message": {
+    "prefix": "cm",
+    "body": ["[cm]"],
+    "description": "メッセージクリア"
+  },
+  "Eval": {
+    "prefix": "eval",
+    "body": ["[eval exp=\"${1:f.variable = value}\"]"],
+    "description": "変数の評価・代入"
+  },
+  "Script": {
+    "prefix": "iscript",
+    "body": [
+      "[iscript]",
+      "${1:// JavaScriptコード}",
+      "[endscript]"
+    ],
+    "description": "JavaScriptブロック"
+  },
+  "Macro": {
+    "prefix": "macro",
+    "body": [
+      "[macro name=\"${1:macro_name}\"]",
+      "$2",
+      "[endmacro]"
+    ],
+    "description": "マクロの定義"
+  },
+  "Position": {
+    "prefix": "position",
+    "body": [
+      "[position left=\"${1:100}\" top=\"${2:400}\" width=\"${3:1000}\" height=\"${4:200}\"]"
+    ],
+    "description": "メッセージウィンドウの位置設定"
+  },
+  "Font": {
+    "prefix": "font",
+    "body": [
+      "[font size=\"${1:24}\" color=\"${2:0xFFFFFF}\"]"
+    ],
+    "description": "フォント設定"
+  },
+  "Image": {
+    "prefix": "image",
+    "body": [
+      "[image layer=\"${1:0}\" storage=\"${2:image.png}\" x=\"${3:0}\" y=\"${4:0}\"]"
+    ],
+    "description": "画像の表示"
+  },
+  "Free Image": {
+    "prefix": "freeimage",
+    "body": ["[freeimage layer=\"${1:0}\"]"],
+    "description": "画像の削除"
+  },
+  "Save": {
+    "prefix": "save",
+    "body": ["[save]"],
+    "description": "セーブ画面表示"
+  },
+  "Load": {
+    "prefix": "load",
+    "body": ["[load]"],
+    "description": "ロード画面表示"
+  },
+  "Title": {
+    "prefix": "title",
+    "body": ["[title name=\"${1:タイトル名}\"]"],
+    "description": "タイトルへ戻る"
+  },
+  "Character Move": {
+    "prefix": "chara_move",
+    "body": ["[chara_move name=\"${1:name}\" ${2|left,center,right|} time=\"${3:1000}\"]"],
+    "description": "キャラクターの位置移動"
+  },
+  "Character Hide All": {
+    "prefix": "chara_hide_all",
+    "body": ["[chara_hide_all time=\"${1:1000}\"]"],
+    "description": "全キャラクターを非表示"
+  },
+  "Character Part": {
+    "prefix": "chara_part",
+    "body": ["[chara_part name=\"${1:name}\" part=\"${2:part_name}\" storage=\"${3:image.png}\"]"],
+    "description": "キャラクターの差分パーツ変更"
+  },
+  "Character Config": {
+    "prefix": "chara_config",
+    "body": ["[chara_config ptext=\"${1:chara_name_area}\" pos_mode=\"${2:true}\"]"],
+    "description": "キャラクター設定"
+  },
+  "Transition": {
+    "prefix": "trans",
+    "body": ["[trans time=\"${1:1000}\" method=\"${2:fadeIn}\"]"],
+    "description": "トランジション実行"
+  },
+  "Wait Trans": {
+    "prefix": "wt",
+    "body": ["[wt]"],
+    "description": "トランジション終了待ち"
+  },
+  "Quake": {
+    "prefix": "quake",
+    "body": ["[quake time=\"${1:300}\" hmax=\"${2:10}\" vmax=\"${3:10}\"]"],
+    "description": "画面を揺らす"
+  },
+  "Movie": {
+    "prefix": "movie",
+    "body": ["[movie storage=\"${1:movie.mp4}\" skip=\"${2:true}\"]"],
+    "description": "動画再生"
+  },
+  "Stop Movie": {
+    "prefix": "stop_movie",
+    "body": ["[stop_movie]"],
+    "description": "動画停止"
+  },
+  "Live2D New": {
+    "prefix": "live2d_new",
+    "body": ["[live2d_new name=\"${1:name}\" jname=\"${2:表示名}\" storage=\"${3:model}\"]"],
+    "description": "Live2Dモデル登録"
+  },
+  "Live2D Show": {
+    "prefix": "live2d_show",
+    "body": ["[live2d_show name=\"${1:name}\" ${2|left,center,right|} time=\"${3:1000}\"]"],
+    "description": "Live2Dモデル表示"
+  },
+  "Live2D Motion": {
+    "prefix": "live2d_motion",
+    "body": ["[live2d_motion name=\"${1:name}\" motion=\"${2:motion_name}\"]"],
+    "description": "Live2Dモーション再生"
+  },
+  "Filter": {
+    "prefix": "filter",
+    "body": ["[filter layer=\"${1:base}\" ${2|blur,grayscale,sepia,brightness|}=\"${3:5}\"]"],
+    "description": "フィルター効果適用"
+  },
+  "Animation": {
+    "prefix": "anim",
+    "body": [
+      "[anim layer=\"${1:0}\" ${2|left,top,opacity|}=\"${3:100}\" time=\"${4:1000}\"]"
+    ],
+    "description": "アニメーション"
+  },
+  "Keyframe Animation": {
+    "prefix": "kanim",
+    "body": [
+      "[kanim name=\"${1:anim_name}\" layer=\"${2:0}\" keyframe=\"${3:keyframe_name}\" time=\"${4:1000}\"]"
+    ],
+    "description": "キーフレームアニメーション"
+  },
+  "Keyframe Define": {
+    "prefix": "keyframe",
+    "body": [
+      "[keyframe name=\"${1:keyframe_name}\"]",
+      "[frame p=\"0%\" ${2:left}=\"${3:0}\"]",
+      "[frame p=\"100%\" ${2:left}=\"${4:500}\"]",
+      "[endkeyframe]"
+    ],
+    "description": "キーフレーム定義"
+  },
+  "Wait Animation": {
+    "prefix": "wa",
+    "body": ["[wa]"],
+    "description": "アニメーション終了待ち"
+  },
+  "Stop Animation": {
+    "prefix": "stop_anim",
+    "body": ["[stop_anim layer=\"${1:0}\"]"],
+    "description": "アニメーション停止"
+  },
+  "Switch": {
+    "prefix": "switch",
+    "body": [
+      "[switch exp=\"${1:f.variable}\"]",
+      "[case value=\"${2:1}\"]",
+      "$3",
+      "[case value=\"${4:2}\"]",
+      "$5",
+      "[endswitch]"
+    ],
+    "description": "Switch文"
+  },
+  "Return": {
+    "prefix": "return",
+    "body": ["[return]"],
+    "description": "サブルーチンから戻る"
+  },
+  "Mask": {
+    "prefix": "mask",
+    "body": ["[mask graphic=\"${1:mask.png}\" time=\"${2:1000}\"]"],
+    "description": "マスク画像で画面トランジション"
+  },
+  "Mask Off": {
+    "prefix": "mask_off",
+    "body": ["[mask_off time=\"${1:1000}\"]"],
+    "description": "マスク解除"
+  },
+  "PText": {
+    "prefix": "ptext",
+    "body": [
+      "[ptext layer=\"${1:0}\" text=\"${2:テキスト}\" x=\"${3:100}\" y=\"${4:100}\" size=\"${5:24}\" color=\"${6:0xFFFFFF}\"]"
+    ],
+    "description": "固定テキスト表示"
+  },
+  "MText": {
+    "prefix": "mtext",
+    "body": [
+      "[mtext text=\"${1:テキスト}\" x=\"${2:100}\" y=\"${3:100}\" size=\"${4:24}\" in_effect=\"${5:fadeIn}\" time=\"${6:1000}\"]"
+    ],
+    "description": "演出テキスト表示"
+  },
+  "Ruby": {
+    "prefix": "ruby",
+    "body": ["[ruby text=\"${1:漢字}\"]${2:かんじ}[endruby]"],
+    "description": "ルビを振る"
+  },
+  "Clickable": {
+    "prefix": "clickable",
+    "body": [
+      "[clickable x=\"${1:100}\" y=\"${2:100}\" width=\"${3:200}\" height=\"${4:100}\" storage=\"${5:file.ks}\" target=\"${6:label}\"]"
+    ],
+    "description": "クリック可能領域"
+  },
+  "Role": {
+    "prefix": "role",
+    "body": ["[button role=\"${1|save,load,skip,title,menu,qsave,qload,backlog|}\" graphic=\"${2:button.png}\"]"],
+    "description": "システムボタン"
+  },
+  "Localize": {
+    "prefix": "localize",
+    "body": [
+      "[localize storage=\"${1:en/scenario.ks}\"]"
+    ],
+    "description": "多言語対応"
+  },
+  "LoadJS": {
+    "prefix": "loadjs",
+    "body": ["[loadjs storage=\"${1:script.js}\"]"],
+    "description": "JavaScriptファイル読み込み"
+  },
+  "LoadCSS": {
+    "prefix": "loadcss",
+    "body": ["[loadcss storage=\"${1:style.css}\"]"],
+    "description": "CSSファイル読み込み"
+  },
+  "3D Init": {
+    "prefix": "3d_init",
+    "body": ["[3d_init]"],
+    "description": "3D機能初期化"
+  },
+  "3D Model New": {
+    "prefix": "3d_model_new",
+    "body": ["[3d_model_new name=\"${1:model_name}\" storage=\"${2:model.glb}\"]"],
+    "description": "3Dモデル登録"
+  },
+  "3D Model Show": {
+    "prefix": "3d_model_show",
+    "body": ["[3d_model_show name=\"${1:model_name}\" x=\"${2:0}\" y=\"${3:0}\" z=\"${4:0}\"]"],
+    "description": "3Dモデル表示"
+  },
+  "3D Camera": {
+    "prefix": "3d_camera_pos",
+    "body": ["[3d_camera_pos x=\"${1:0}\" y=\"${2:0}\" z=\"${3:5}\"]"],
+    "description": "3Dカメラ位置設定"
+  },
+  "BGCamera": {
+    "prefix": "bgcamera",
+    "body": ["[bgcamera mode=\"${1|front,back|}\" time=\"${2:1000}\"]"],
+    "description": "カメラ映像を背景に表示"
+  },
+  "Stop BGCamera": {
+    "prefix": "stop_bgcamera",
+    "body": ["[stop_bgcamera]"],
+    "description": "カメラ映像停止"
+  },
+  "HTML": {
+    "prefix": "html",
+    "body": ["[html left=\"${1:0}\" top=\"${2:0}\" width=\"${3:500}\" height=\"${4:500}\"]"],
+    "description": "HTML埋め込み"
+  },
+  "AutoStart": {
+    "prefix": "autostart",
+    "body": ["[autostart]"],
+    "description": "オートモード開始"
+  },
+  "AutoStop": {
+    "prefix": "autostop",
+    "body": ["[autostop]"],
+    "description": "オートモード停止"
+  },
+  "SkipStart": {
+    "prefix": "skipstart",
+    "body": ["[skipstart]"],
+    "description": "スキップモード開始"
+  },
+  "SkipStop": {
+    "prefix": "skipstop",
+    "body": ["[skipstop]"],
+    "description": "スキップモード停止"
+  },
+  "Fuki Start": {
+    "prefix": "fuki_start",
+    "body": ["[fuki_start top=\"${1:-100}\" left=\"${2:0}\" sippo_top=\"${3:44}\" sippo_left=\"${4:20}\"]"],
+    "description": "ふきだしモード開始"
+  },
+  "Fuki Chara": {
+    "prefix": "fuki_chara",
+    "body": ["[fuki_chara name=\"${1:name}\" face=\"${2:normal}\" sippo=\"${3|top,bottom,left,right|}\"]"],
+    "description": "ふきだしキャラ設定"
+  },
+  "Trace": {
+    "prefix": "trace",
+    "body": ["[trace exp=\"${1:f.variable}\"]"],
+    "description": "デバッグ出力"
+  },
+  "Delay": {
+    "prefix": "delay",
+    "body": ["[delay speed=\"${1:30}\"]"],
+    "description": "文字表示速度変更"
+  },
+  "ResetFont": {
+    "prefix": "resetfont",
+    "body": ["[resetfont]"],
+    "description": "フォント設定リセット"
+  },
+  "LayOpt": {
+    "prefix": "layopt",
+    "body": ["[layopt layer=\"${1:0}\" visible=\"${2|true,false|}\"]"],
+    "description": "レイヤー設定"
+  },
+  "BackLay": {
+    "prefix": "backlay",
+    "body": ["[backlay]"],
+    "description": "裏画面に切り替え"
+  },
+  "FadeIn": {
+    "prefix": "fadein",
+    "body": ["[fadein layer=\"${1:0}\" time=\"${2:1000}\"]"],
+    "description": "フェードイン"
+  },
+  "FadeOut": {
+    "prefix": "fadeout",
+    "body": ["[fadeout layer=\"${1:0}\" time=\"${2:1000}\"]"],
+    "description": "フェードアウト"
+  },
+  "Menu": {
+    "prefix": "menu",
+    "body": ["[menu]"],
+    "description": "メニュー画面表示"
+  },
+  "Web": {
+    "prefix": "web",
+    "body": ["[web url=\"${1:https://example.com}\"]"],
+    "description": "Webページを開く"
+  },
+  "Dialog": {
+    "prefix": "dialog",
+    "body": ["[dialog text=\"${1:メッセージ}\" type=\"${2|confirm,alert|}\"]"],
+    "description": "ダイアログ表示"
+  }
+}
+

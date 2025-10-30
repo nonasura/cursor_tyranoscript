@@ -1,0 +1,196 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TyranoScript",
+  "scopeName": "source.tyranoscript",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#labels" },
+    { "include": "#tags" },
+    { "include": "#text" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.tyranoscript",
+          "match": ";.*$"
+        }
+      ]
+    },
+    "labels": {
+      "patterns": [
+        {
+          "name": "entity.name.function.label.tyranoscript",
+          "match": "^\\s*\\*[a-zA-Z0-9_]+",
+          "captures": {
+            "0": {
+              "name": "entity.name.function.label.tyranoscript"
+            }
+          }
+        }
+      ]
+    },
+    "tags": {
+      "patterns": [
+        {
+          "name": "meta.tag.tyranoscript",
+          "begin": "\\[",
+          "end": "\\]",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.tag.begin.tyranoscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.tag.end.tyranoscript" }
+          },
+          "patterns": [
+            { "include": "#tag-name" },
+            { "include": "#tag-attributes" }
+          ]
+        }
+      ]
+    },
+    "tag-name": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.message.tyranoscript",
+          "match": "\\b(l|p|graph|r|er|cm|ct|current|fuki_start|fuki_stop|fuki_chara|ptext|mtext|ruby|mark|endmark)\\b"
+        },
+        {
+          "name": "entity.name.tag.message-config.tyranoscript",
+          "match": "\\b(config_record_label|position|hidemessage|font|deffont|message_config|delay|resetdelay|configdelay|nowait|endnowait|resetfont|skipstart|skipstop|cancelskip|autostart|autostop|autoconfig|position_filter|nolog|endnolog|pushlog)\\b"
+        },
+        {
+          "name": "entity.name.tag.label-jump.tyranoscript",
+          "match": "\\b(jump|link|endlink|button|glink_config|glink|clickable)\\b"
+        },
+        {
+          "name": "entity.name.tag.character.tyranoscript",
+          "match": "\\b(chara_ptext|chara_config|chara_new|chara_show|chara_hide|chara_hide_all|chara_delete|chara_mod|chara_move|chara_face|chara_layer|chara_layer_mod|chara_part|chara_part_reset)\\b"
+        },
+        {
+          "name": "entity.name.tag.image-layer.tyranoscript",
+          "match": "\\b(image|freeimage|free|free_filter|free_all|backlay|layer_free|layopt|laycount|xy|xmove|ymove|move|rotate|scale|fadein|fadeout)\\b"
+        },
+        {
+          "name": "entity.name.tag.background.tyranoscript",
+          "match": "\\b(bg|movie|stop_movie|html|stop_html|live2d_new|live2d_show|live2d_hide|live2d_mod|live2d_delete|live2d_motion|live2d_expression|filter|free_filter|filter_all)\\b"
+        },
+        {
+          "name": "entity.name.tag.transition.tyranoscript",
+          "match": "\\b(trans|wt|wait_cancel|quake|quake_start|quake_stop|mask|mask_off)\\b"
+        },
+        {
+          "name": "entity.name.tag.system.tyranoscript",
+          "match": "\\b(wait|s|menu|showmenu|hidemenu|showmenubutton|hidemenubutton|menu_item|role|disablestore|enablestore|copybookmark|erasebookmark|save|load|web|close|sleepgame|awakegame|gotonext|gotoprev|gotonextpage|gotoprevpage|title|clearvar|clearstack|clearsysvar|reload|dialog|clearfix)\\b"
+        },
+        {
+          "name": "entity.name.tag.variable.tyranoscript",
+          "match": "\\b(eval|emb|iscript|endscript|call|return|return_all)\\b"
+        },
+        {
+          "name": "entity.name.tag.condition.tyranoscript",
+          "match": "\\b(if|elsif|else|endif|ignore|endignore|switch|case|endswitch)\\b"
+        },
+        {
+          "name": "entity.name.tag.sound.tyranoscript",
+          "match": "\\b(playbgm|stopbgm|fadeoutbgm|fadeinbgm|bgmopt|xchgbgm|playvideo|stopvideo|video|playse|stopse|fadeoutse|fadeinse|seopt|wb|wf|wbgm|wse|wv|wl|wa|bg_color)\\b"
+        },
+        {
+          "name": "entity.name.tag.macro.tyranoscript",
+          "match": "\\b(macro|endmacro|loadjs|loadcss)\\b"
+        },
+        {
+          "name": "entity.name.tag.animation.tyranoscript",
+          "match": "\\b(anim|kanim|keyframe|wa|stop_anim|iscript|endscript|camera|anim_camera|wa_camera|stop_anim_camera|reset_camera|commit_camera)\\b"
+        },
+        {
+          "name": "entity.name.tag.3d.tyranoscript",
+          "match": "\\b(3d_init|3d_close|3d_debug|3d_event|3d_show|3d_hide|3d_gyro|3d_model_new|3d_model_new_clone|3d_model_free|3d_model_show|3d_model_hide|3d_model_change|3d_stat|3d_light_new|3d_light_change|3d_skybox|3d_particle_new|3d_camera_lookat|3d_camera_pos|3d_sprite_new|3d_sprite_pos|3d_msg|3d_debug_camera)\\b"
+        },
+        {
+          "name": "entity.name.tag.plugin.tyranoscript",
+          "match": "\\b(loadplugin|clear_plugin_message|plugin|plugin_opt_camera)\\b"
+        },
+        {
+          "name": "entity.name.tag.debug.tyranoscript",
+          "match": "\\b(trace|dump|alert|debug_off|edit_label|skip_tag|dev_start)\\b"
+        },
+        {
+          "name": "entity.name.tag.ar.tyranoscript",
+          "match": "\\b(3d_ar_start|3d_ar_stop|bgcamera|qr_config|stop_bgcamera|qr_define)\\b"
+        },
+        {
+          "name": "entity.name.tag.localize.tyranoscript",
+          "match": "\\b(localize|endlocalize|speak|endspeak)\\b"
+        },
+        {
+          "name": "entity.name.tag.tyranoscript",
+          "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+        }
+      ]
+    },
+    "tag-attributes": {
+      "patterns": [
+        {
+          "name": "meta.attribute.tyranoscript",
+          "match": "([a-zA-Z_][a-zA-Z0-9_]*)\\s*(=)\\s*",
+          "captures": {
+            "1": { "name": "entity.other.attribute-name.tyranoscript" },
+            "2": { "name": "punctuation.separator.key-value.tyranoscript" }
+          }
+        },
+        {
+          "name": "string.quoted.double.tyranoscript",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "variable.other.tyranoscript",
+              "match": "&[a-zA-Z_][a-zA-Z0-9_\\.]*"
+            },
+            {
+              "name": "constant.character.escape.tyranoscript",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.tyranoscript",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "variable.other.tyranoscript",
+              "match": "&[a-zA-Z_][a-zA-Z0-9_\\.]*"
+            },
+            {
+              "name": "constant.character.escape.tyranoscript",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "constant.numeric.tyranoscript",
+          "match": "\\b[0-9]+\\b"
+        },
+        {
+          "name": "constant.language.boolean.tyranoscript",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "text": {
+      "patterns": [
+        {
+          "name": "variable.other.tyranoscript",
+          "match": "&[a-zA-Z_][a-zA-Z0-9_\\.]*"
+        },
+        {
+          "name": "string.unquoted.text.tyranoscript",
+          "match": "^[^\\[;\\*].*$"
+        }
+      ]
+    }
+  }
+}
+

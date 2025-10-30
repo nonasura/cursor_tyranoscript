@@ -1,0 +1,57 @@
+{
+  "name": "tyranoscript-language-support",
+  "displayName": "TyranoScript Language Support",
+  "description": "TyranoScriptのシンタックスハイライトと言語サポート",
+  "version": "0.0.1",
+  "publisher": "tyranoscript",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "tyranoscript",
+    "visual novel",
+    "game development"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "tyranoscript",
+        "aliases": [
+          "TyranoScript",
+          "tyranoscript"
+        ],
+        "extensions": [
+          ".ks",
+          ".tjs"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tyranoscript",
+        "scopeName": "source.tyranoscript",
+        "path": "./syntaxes/tyranoscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "tyranoscript",
+        "path": "./snippets/tyranoscript.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/tyranoscript-language-support"
+  },
+  "license": "MIT"
+}
+

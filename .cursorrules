@@ -1,0 +1,185 @@
+# TyranoScript開発のルール
+
+## 基本方針
+
+このプロジェクトは**TyranoScript言語サポートプラグイン**の開発プロジェクトです。
+
+## 言語・技術スタックの優先順位
+
+### 1. TyranoScript（最優先）
+
+- `.ks`ファイルや`.tjs`ファイルを扱う場合は、**必ずTyranoScriptの構文を使用する**
+- ビジュアルノベル/ノベルゲームのシナリオやスクリプトは、TyranoScriptで実装する
+- TyranoScriptの公式タグリファレンス（https://tyrano.jp/tag/）に準拠する
+- TyranoScript V6の機能を積極的に使用する
+
+#### TyranoScriptを使用すべき状況
+
+- ゲームシナリオの作成
+- キャラクター、背景、サウンドの制御
+- UI/UX（メニュー、選択肢、ボタン）の実装
+- アニメーション、トランジション、演出の実装
+- Live2D、3D、ARなどの高度な機能
+- セーブ/ロード、システム機能の実装
+
+#### TyranoScriptのコード例
+
+```tyranoscript
+*start
+
+[bg storage="room.jpg"]
+[chara_show name="protagonist" left]
+
+#主人公
+こんにちは、世界！[l][r]
+
+[if exp="f.score > 100"]
+    スコアが高いです[l][r]
+[endif]
+
+[link storage="scene2.ks" target="*next"]次へ[endlink]
+```
+
+### 2. VSCode拡張機能の開発（プラグイン自体の開発）
+
+プラグイン自体（シンタックスハイライト、スニペットなど）を開発・改善する場合のみ、以下の技術を使用：
+
+- **JSON**: `package.json`, `tyranoscript.tmLanguage.json`, `snippets/*.json`, `language-configuration.json`
+- **Markdown**: `README.md`, `CHANGELOG.md`, ドキュメント
+- **Shell Script**: インストールスクリプト（`install.sh`, `install.ps1`）
+
+#### 使い分けの例
+
+| ファイル/目的 | 使用する技術 |
+|-------------|-------------|
+| `examples/sample.ks` | TyranoScript |
+| `syntaxes/tyranoscript.tmLanguage.json` | JSON (TextMate Grammar) |
+| `snippets/tyranoscript.json` | JSON (VSCode Snippets) |
+| `README.md` | Markdown |
+| 新しいゲームサンプル | TyranoScript |
+| プラグインの設定 | JSON |
+
+### 3. 代替実装（最終手段）
+
+TyranoScriptが**物理的に使用できない状況**でのみ、他の技術を検討：
+
+- プラグインのテスト自動化 → JavaScript/TypeScript
+- ビルドツール → Node.js/npm
+- CI/CD設定 → YAML
+
+## コーディングガイドライン
+
+### TyranoScriptのベストプラクティス
+
+1. **ラベルの命名規則**
+   ```tyranoscript
+   *start
+   *scene_01_opening
+   *choice_result_good
+   ```
+
+2. **コメントの活用**
+   ```tyranoscript
+   ; ========================================
+   ; シーン1: オープニング
+   ; ========================================
+   ```
+
+3. **変数の命名規則**
+   ```tyranoscript
+   [eval exp="f.player_name = 'プレイヤー'"]
+   [eval exp="f.score = 0"]
+   [eval exp="f.flag_met_character = true"]
+   ```
+
+4. **ファイル構成**
+   ```
+   scenario/
+   ├── first.ks         # 最初に読み込まれる
+   ├── title.ks         # タイトル画面
+   ├── scene1.ks        # シーン1
+   ├── scene2.ks        # シーン2
+   └── common.ks        # 共通処理
+   ```
+
+5. **マクロの活用**
+   ```tyranoscript
+   [macro name="narrator"]
+   [font color="0x999999"]
+   [endmacro]
+   
+   [narrator]
+   ナレーション文[resetfont]
+   ```
+
+## プラグイン開発時の注意事項
+
+### シンタックス定義の更新
+
+- 新しいタグを追加する場合は、公式リファレンスを確認
+- 適切なカテゴリ（entity.name.tag.XXX.tyranoscript）に分類
+- 正規表現は`\\b(tag1|tag2|tag3)\\b`の形式を使用
+
+### スニペットの作成
+
+- prefix（トリガーワード）は小文字で、タグ名と同じにする
+- descriptionは日本語で簡潔に説明
+- 変数部分には`${1:default}`の形式を使用
+- 選択肢には`${1|option1,option2,option3|}`を使用
+
+### ドキュメント
+
+- 新機能を追加したら`CHANGELOG.md`を更新
+- 主要な機能は`README.md`に追加
+- サンプルコードは`examples/`ディレクトリに配置
+
+## 参考リソース
+
+### TyranoScript公式
+
+- [公式サイト](https://tyrano.jp/)
+- [タグリファレンス V6](https://tyrano.jp/tag/)
+- [TyranoScript Wiki](https://wiki.tyrano.jp/)
+- [公式フォーラム](https://tyrano.jp/bbsv2/)
+
+### VSCode拡張機能開発
+
+- [VSCode Extension API](https://code.visualstudio.com/api)
+- [TextMate Grammar](https://macromates.com/manual/en/language_grammars)
+- [Snippet Syntax](https://code.visualstudio.com/docs/editor/userdefinedsnippets)
+
+## AI Assistantへの指示
+
+### 必ず従うべきルール
+
+1. **TyranoScriptファイル（`.ks`, `.tjs`）を編集・作成する場合**
+   - 必ずTyranoScript構文を使用する
+   - 他の言語（JavaScript、Python等）は使用しない
+   - 公式タグリファレンスに準拠する
+
+2. **新しいゲームサンプルを作成する場合**
+   - TyranoScriptで実装する
+   - このプラグインのスニペットが活用できることを確認する
+
+3. **プラグイン機能を拡張する場合**
+   - 公式リファレンスを確認してから実装する
+   - 適切なJSON形式で定義する
+   - 既存のパターンに従う
+
+4. **質問や提案をする場合**
+   - まずTyranoScriptでの実装方法を検討する
+   - TyranoScriptで実現不可能な場合のみ、代替案を提示する
+
+### 例外的に代替実装を使用できる状況
+
+- プラグイン自体のビルド・テスト自動化
+- VSCode/Cursor固有の機能実装（TypeScript拡張など）
+- CI/CDパイプラインの構築
+- パフォーマンス測定ツール
+
+## まとめ
+
+**このプロジェクトの目的は、TyranoScriptを快適に使えるようにすることです。**
+
+常にTyranoScriptを第一選択肢として考え、TyranoScriptコミュニティとエコシステムを尊重しながら開発を進めてください。
+
